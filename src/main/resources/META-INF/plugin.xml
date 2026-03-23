@@ -1,0 +1,139 @@
+<idea-plugin>
+    <id>org.example.githelper</id>
+    <name>Git Helper — Advanced Git Shortcuts</name>
+    <vendor email="dev@example.com" url="https://example.com">Example Dev</vendor>
+    <version>2.0.0</version>
+
+    <description><![CDATA[
+        Production-ready Git productivity plugin that simplifies complex multi-step
+        Git operations into single-click actions with safety confirmations.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="GitHelper.Notifications"
+                           displayType="BALLOON"
+                           isLogByDefault="true"/>
+        <applicationService
+            serviceImplementation="org.example.githelper.settings.GitHelperSettings"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="org.example.githelper.settings.GitHelperConfigurable"
+            id="org.example.githelper.settings"
+            displayName="Git Helper"/>
+    </extensions>
+
+    <actions>
+        <group id="GitHelper.MainMenu"
+               text="Git Helper"
+               description="Advanced Git shortcuts"
+               popup="true">
+            <add-to-group group-id="MainMenu" relative-to-action="ToolsMenu" anchor="after"/>
+
+            <action id="GitHelper.UndoSoft"
+                    class="org.example.githelper.actions.UndoLastCommitSoftAction"
+                    text="Undo Last Commit (Keep Changes)"
+                    description="git reset --soft HEAD~1"/>
+
+            <action id="GitHelper.UndoHard"
+                    class="org.example.githelper.actions.UndoLastCommitHardAction"
+                    text="Hard Undo Last Commit (DISCARD)"
+                    description="git reset --hard HEAD~1"/>
+
+            <action id="GitHelper.Squash"
+                    class="org.example.githelper.actions.SquashCommitsAction"
+                    text="Squash Last N Commits"
+                    description="Combine recent commits into one"/>
+
+            <action id="GitHelper.EditMessage"
+                    class="org.example.githelper.actions.EditLastCommitMessageAction"
+                    text="Edit Last Commit Message"
+                    description="Amend commit message and optionally force push"/>
+
+            <action id="GitHelper.MoveBranch"
+                    class="org.example.githelper.actions.MoveChangesToNewBranchAction"
+                    text="Move Changes to New Branch"
+                    description="Create new branch preserving uncommitted changes"/>
+
+            <action id="GitHelper.DeleteMerged"
+                    class="org.example.githelper.actions.DeleteMergedBranchesAction"
+                    text="Delete All Merged Branches"
+                    description="Clean up local branches that have been merged"/>
+
+            <action id="GitHelper.PartialStash"
+                    class="org.example.githelper.actions.PartialStashAction"
+                    text="Partial Stash (Selected Files)"
+                    description="Stash only selected modified files"/>
+
+            <action id="GitHelper.CherryPick"
+                    class="org.example.githelper.actions.MultiCherryPickAction"
+                    text="Multi-Commit Cherry-Pick"
+                    description="Cherry-pick multiple commits from history"/>
+
+            <action id="GitHelper.RemoveFromCommit"
+                    class="org.example.githelper.actions.RemoveFromLastCommitAction"
+                    text="Remove File from Last Commit"
+                    description="Unstage file, amend commit, optionally force push"/>
+
+            <action id="GitHelper.About"
+                    class="org.example.githelper.actions.AboutAction"
+                    text="About Git Helper"
+                    description="Show plugin info"/>
+        </group>
+
+        <group id="GitHelper.FileContextMenu"
+               text="Git Helper"
+               popup="true">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
+
+            <action id="GitHelper.Ctx.UndoSoft"
+                    class="org.example.githelper.actions.UndoLastCommitSoftAction"
+                    text="Undo Last Commit (Keep Changes)"
+                    description="git reset --soft HEAD~1"/>
+
+            <action id="GitHelper.Ctx.UndoHard"
+                    class="org.example.githelper.actions.UndoLastCommitHardAction"
+                    text="Hard Undo Last Commit (DISCARD)"
+                    description="git reset --hard HEAD~1"/>
+
+            <action id="GitHelper.Ctx.Squash"
+                    class="org.example.githelper.actions.SquashCommitsAction"
+                    text="Squash Last N Commits"
+                    description="Combine recent commits into one"/>
+
+            <action id="GitHelper.Ctx.EditMessage"
+                    class="org.example.githelper.actions.EditLastCommitMessageAction"
+                    text="Edit Last Commit Message"
+                    description="Amend commit message and optionally force push"/>
+
+            <action id="GitHelper.Ctx.MoveBranch"
+                    class="org.example.githelper.actions.MoveChangesToNewBranchAction"
+                    text="Move Changes to New Branch"
+                    description="Create new branch preserving uncommitted changes"/>
+
+            <action id="GitHelper.Ctx.DeleteMerged"
+                    class="org.example.githelper.actions.DeleteMergedBranchesAction"
+                    text="Delete All Merged Branches"
+                    description="Clean up local branches that have been merged"/>
+
+            <action id="GitHelper.Ctx.PartialStash"
+                    class="org.example.githelper.actions.PartialStashAction"
+                    text="Partial Stash (Selected Files)"
+                    description="Stash only selected modified files"/>
+
+            <action id="GitHelper.Ctx.CherryPick"
+                    class="org.example.githelper.actions.MultiCherryPickAction"
+                    text="Multi-Commit Cherry-Pick"
+                    description="Cherry-pick multiple commits from history"/>
+
+            <action id="GitHelper.Ctx.RemoveFromCommit"
+                    class="org.example.githelper.actions.RemoveFromLastCommitAction"
+                    text="Remove File from Last Commit"
+                    description="Unstage file, amend commit, optionally force push"/>
+        </group>
+    </actions>
+</idea-plugin>
